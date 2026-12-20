@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071d3a">
+  <meta name="description" content="AVIАКАССА.TJ — поиск авиабилетов, отелей и туристических услуг в Таджикистане.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071d3a'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23c9a45c' font-family='serif' font-size='38'%3EA%3C/text%3E%3C/svg%3E">
+  <title>AVIАКАССА.TJ — Мир ближе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="header__inner container">
+      <button class="brand" data-scroll="top" aria-label="На главную">
+        <span class="brand__mark">A</span>
+        <span class="brand__text">AVIАКАССА<span>.TJ</span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Главная навигация">
+        <button data-scroll="flights">Авиабилеты</button>
+        <button data-scroll="hotels">Отели</button>
+        <button data-scroll="services">Услуги</button>
+        <button data-scroll="promotions">Акции</button>
+        <button data-scroll="company">О компании</button>
+        <button data-scroll="support">Поддержка</button>
+      </nav>
+      <div class="header__actions">
+        <button class="select-btn" id="languageBtn" aria-label="Выбрать язык"><span>RU</span> <small>⌄</small></button>
+        <button class="select-btn" id="currencyBtn" aria-label="Выбрать валюту"><span>TJS</span> <small>⌄</small></button>
+        <button class="icon-btn" id="favoritesBtn" aria-label="Избранное">♡</button>
+        <button class="account-btn" id="accountBtn"><span class="account-icon">👤</span><span>Войти</span></button>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="topSection">
+      <div class="hero__bg"></div>
+      <div class="hero__shade"></div>
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <span class="eyebrow">Путешествуйте с уверенностью</span>
+          <h1>Мир ближе,<br><em>чем кажется</em></h1>
+          <p>Авиабилеты, отели и всё необходимое для вашего идеального путешествия.</p>
+        </div>
+
+        <div class="search-card" id="flights">
+          <div class="search-tabs" role="tablist">
+            <button class="search-tab active" data-trip="round">Туда — обратно</button>
+            <button class="search-tab" data-trip="oneway">В одну сторону</button>
+            <button class="search-tab" data-trip="multi">Сложный маршрут</button>
+          </div>
+          <form class="flight-form" id="flightForm">
+            <div class="route-fields">
+              <label class="field field--airport">
+                <span>Откуда</span>
+                <input id="fromInput" value="Душанбе" autocomplete="off" list="airportList" required>
+                <small>DYU — Душанбе</small>
+              </label>
+              <button type="button" class="swap-btn" id="swapBtn" aria-label="Поменять направления">⇄</button>
+              <label class="field field--airport">
+                <span>Куда</span>
+                <input id="toInput" value="Стамбул" autocomplete="off" list="airportList" required>
+                <small>IST — Стамбул</small>
+              </label>
+            </div>
+            <div class="date-fields">
+              <label class="field">
+                <span>Туда</span>
+                <input type="date" id="departureDate" required>
+              </label>
+              <label class="field" id="returnField">
+                <span>Обратно</span>
+                <input type="date" id="returnDate">
+              </label>
+            </div>
+            <div class="passenger-fields">
+              <label class="field">
+                <span>Пассажиры</span>
+                <button type="button" class="value-btn" id="passengerBtn">1 пассажир <b>⌄</b></button>
+              </label>
+              <label class="field">
+                <span>Класс</span>
+                <select id="classSelect" aria-label="Класс обслуживания">
+                  <option>Эконом</option>
+                  <option>Комфорт</option>
+                  <option>Бизнес</option>
+                  <option>Первый</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="search-btn"><span class="search-btn__text">Найти билеты</span><span class="search-loader" aria-hidden="true"></span><b>→</b></button>
+          </form>
+          <datalist id="airportList">
+            <option value="Душанбе">DYU — Душанбе</option>
+            <option value="Стамбул">IST — Стамбул</option>
+            <option value="Дубай">DXB — Дубай</option>
+            <option value="Москва">SVO — Москва</option>
+            <option value="Ташкент">TAS — Ташкент</option>
+            <option value="Бишкек">FRU — Бишкек</option>
+            <option value="Алматы">ALA — Алматы</option>
+            <option value="Маскат">MCT — Маскат</option>
+            <option value="Франкфурт">FRA — Франкфурт</option>
+          </datalist>
+        </div>
+      </div>
+    </section>
+
+    <section class="travel-tools" aria-label="Инструменты путешественника">
+      <div class="container travel-tools__grid">
+        <button id="historyBtn"><span>↺</span><b>История поиска</b><small>Ваши недавние маршруты</small></button>
+        <button id="calendarBtn"><span>▦</span><b>Календарь дат</b><small>Найдите выгодный день</small></button>
+        <button id="priceAlertBtn"><span>◷</span><b>Слежение за ценой</b><small>Получить уведомление</small></button>
+        <button id="myBookingsBtn"><span>✓</span><b>Мои бронирования</b><small>Статус и документы</small></button>
+      </div>
+    </section>
+
+    <section class="destinations section" id="destinations">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow dark">Популярные направления</span><h2>Куда хотите отправиться?</h2></div>
+          <button class="text-link" data-scroll="flights">Все направления <span>→</span></button>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card destination-card--wide" data-city="Стамбул">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=85" alt="Стамбул">
+            <div class="destination-card__overlay"></div>
+            <div class="destination-card__content"><span>от 2 450 TJS</span><h3>Стамбул</h3><p>Турция</p></div>
+          </article>
+          <article class="destination-card" data-city="Дубай">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Дубай">
+            <div class="destination-card__overlay"></div>
+            <div class="destination-card__content"><span>от 3 120 TJS</span><h3>Дубай</h3><p>ОАЭ</p></div>
+          </article>
+          <article class="destination-card" data-city="Москва">
+            <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=800&q=85" alt="Москва">
+            <div class="destination-card__overlay"></div>
+            <div class="destination-card__content"><span>от 1 980 TJS</span><h3>Москва</h3><p>Россия</p></div>
+          </article>
+          <article class="destination-card" data-city="Ташкент">
+            <img src="https://images.unsplash.com/photo-1596195797554-87fd9b5a56e6?auto=format&fit=crop&w=800&q=85" alt="Ташкент">
+            <div class="destination-card__overlay"></div>
+            <div class="destination-card__content"><span>от 1 340 TJS</span><h3>Ташкент</h3><p>Узбекистан</p></div>
+          </article>
+          <article class="destination-card" data-city="Бишкек">
+            <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?auto=format&fit=crop&w=800&q=85" alt="Бишкек">
+            <div class="destination-card__overlay"></div>
+            <div class="destination-card__content"><span>от 980 TJS</span><h3>Бишкек</h3><p>Кыргызстан</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promotions section" id="promotions">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow dark">Специальные предложения</span><h2>Горящие предложения</h2></div>
+          <button class="text-link" id="allPromotionsBtn">Все акции <span>→</span></button>
+        </div>
+        <div class="promo-grid">
+          <article class="promo-card promo-card--gold">
+            <div class="promo-card__image"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=85" alt="Путешествие"></div>
+            <div class="promo-card__body"><span class="promo-badge">−20%</span><small>До 31 декабря</small><h3>Зимнее путешествие</h3><p>Скидка на все рейсы в Европу</p><button class="promo-btn" data-promo="WINTER20">Купить со скидкой</button></div>
+          </article>
+          <article class="promo-card">
+            <div class="promo-card__image"><img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=700&q=85" alt="Семейный отдых"></div>
+            <div class="promo-card__body"><span class="promo-badge">Семья</span><small>До 15 января</small><h3>Детям — бесплатно</h3><p>На выбранные семейные рейсы</p><button class="promo-btn" data-promo="FAMILY">Посмотреть рейсы</button></div>
+          </article>
+          <article class="promo-card">
+            <div class="promo-card__image"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=85" alt="Самолёт"></div>
+            <div class="promo-card__body"><span class="promo-badge">Кэшбэк</span><small>Постоянно</small><h3>До 5% бонусами</h3><p>За бронирование в приложении</p><button class="promo-btn" data-promo="CASHBACK">Узнать больше</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="airlines section" id="airlines">
+      <div class="container">
+        <div class="section-heading section-heading--center"><div><span class="eyebrow dark">Надёжные партнёры</span><h2>Популярные авиакомпании</h2></div></div>
+        <div class="airline-row">
+          <div class="airline"><span class="airline-logo somon">S</span><b>Somon Air</b></div>
+          <div class="airline"><span class="airline-logo turkish">TK</span><b>Turkish Airlines</b></div>
+          <div class="airline"><span class="airline-logo emirates">EK</span><b>Emirates</b></div>
+          <div class="airline"><span class="airline-logo qatar">QR</span><b>Qatar Airways</b></div>
+          <div class="airline"><span class="airline-logo fly">FZ</span><b>flydubai</b></div>
+          <div class="airline"><span class="airline-logo astana">KC</span><b>Air Astana</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hotels section" id="hotels">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow dark">Отдых начинается здесь</span><h2>Лучшие отели по маршруту</h2></div>
+          <button class="text-link" id="hotelSearchBtn">Найти отель <span>→</span></button>
+        </div>
+        <div class="hotel-grid">
+          <article class="hotel-card">
+            <div class="hotel-card__image"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=85" alt="Отель в Стамбуле"><button class="heart-btn" aria-label="В избранное">♡</button><span>Рекомендуем</span></div>
+            <div class="hotel-card__body"><div><p>Стамбул, Турция</p><h3>Swissotel The Bosphorus</h3></div><div class="rating"><b>9.2</b><span>★★★★★</span></div><div class="hotel-price"><small>от</small><b>420 TJS</b><small>/ночь</small></div></div>
+          </article>
+          <article class="hotel-card">
+            <div class="hotel-card__image"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=85" alt="Отель в Дубае"><button class="heart-btn" aria-label="В избранное">♡</button></div>
+            <div class="hotel-card__body"><div><p>Дубай, ОАЭ</p><h3>The Ritz-Carlton Dubai</h3></div><div class="rating"><b>9.6</b><span>★★★★★</span></div><div class="hotel-price"><small>от</small><b>780 TJS</b><small>/ночь</small></div></div>
+          </article>
+          <article class="hotel-card">
+            <div class="hotel-card__image"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=85" alt="Отель в Москве"><button class="heart-btn" aria-label="В избранное">♡</button></div>
+            <div class="hotel-card__body"><div><p>Москва, Россия</p><h3>Hyatt Regency Moscow</h3></div><div class="rating"><b>9.0</b><span>★★★★★</span></div><div class="hotel-price"><small>от</small><b>350 TJS</b><small>/ночь</small></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-heading section-heading--center"><div><span class="eyebrow dark">Мы позаботимся обо всём</span><h2>Дополнительные услуги</h2></div></div>
+        <div class="service-grid">
+          <button class="service-card" data-service="Трансфер"><span class="service-icon">🚕</span><b>Трансфер</b><small>Из аэропорта и обратно</small><i>→</i></button>
+          <button class="service-card" data-service="Аренда автомобиля"><span class="service-icon">🚗</span><b>Аренда автомобиля</b><small>Более 500 моделей</small><i>→</i></button>
+          <button class="service-card" data-service="Страховка"><span class="service-icon">🛡️</span><b>Страховка</b><small>Надёжная защита в пути</small><i>→</i></button>
+          <button class="service-card" data-service="Экскурсии"><span class="service-icon">🗺️</span><b>Экскурсии</b><small>Уникальные маршруты</small><i>→</i></button>
+          <button class="service-card" data-service="VIP-залы"><span class="service-icon">◇</span><b>VIP-залы</b><small>Комфорт до вылета</small><i>→</i></button>
+          <button class="service-card" data-service="Дополнительные услуги"><span class="service-icon">🧳</span><b>Багаж и места</b><small>Дополнительные опции</small><i>→</i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="company section" id="company">
+      <div class="container company__grid">
+        <div class="company__portrait">
+          <div class="portrait-placeholder" aria-label="Место для фотографии основателя">
+            <span>А</span>
+            <p>Фото основателя</p>
+          </div>
+        </div>
+        <div class="company__content">
+          <span class="eyebrow dark">О компании</span>
+          <h2>Путешествия строятся на доверии</h2>
+          <p>AVIАКАССА.TJ создаёт удобный цифровой сервис для поиска и планирования путешествий. Мы объединяем авиабилеты, проживание и дополнительные туристические услуги в одном понятном интерфейсе.</p>
+          <div class="mission-grid">
+            <article><span>01</span><h3>Миссия</h3><p>Сделать планирование путешествия простым, прозрачным и доступным для путешественников Таджикистана и региона.</p></article>
+            <article><span>02</span><h3>Цели</h3><p>Развивать надёжную платформу с понятными ценами, качественной поддержкой и безопасным оформлением заказов.</p></article>
+          </div>
+          <div class="founder-sign">
+            <span>Основатель AVIАКАССА.TJ</span>
+            <strong>ХОДЖАЕВ ИСМОИЛ</strong>
+          </div>
+        </div>
+      </div>
+      <div class="container team-section">
+        <div class="section-heading section-heading--center"><div><span class="eyebrow dark">Наши люди</span><h2>Наша команда</h2></div></div>
+        <div class="team-grid">
+          <article><span class="team-avatar">Р</span><h3>Руководство</h3><p>Информация о руководителе будет добавлена.</p></article>
+          <article><span class="team-avatar">К</span><h3>Команда продукта</h3><p>Развитие удобного туристического сервиса.</p></article>
+          <article><span class="team-avatar">П</span><h3>Клиентская поддержка</h3><p>Помощь путешественникам на каждом этапе.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="travel-guide section" id="travel-guide">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow dark">Полезное для поездки</span><h2>Помощь путешественникам</h2></div>
+          <button class="text-link" id="allHelpBtn">Все советы <span>→</span></button>
+        </div>
+        <div class="guide-grid">
+          <button data-guide="Новости путешествий"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=700&q=82" alt="Новости путешествий"><span><small>Новости</small><b>Актуальные события и маршруты</b></span></button>
+          <button data-guide="Планирование поездки"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=82" alt="Планирование поездки"><span><small>Советы</small><b>Как подготовиться к путешествию</b></span></button>
+          <button data-guide="Часто задаваемые вопросы"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=82" alt="Помощь"><span><small>FAQ</small><b>Ответы на популярные вопросы</b></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners section" id="partners">
+      <div class="container">
+        <div class="section-heading section-heading--center"><div><span class="eyebrow dark">Экосистема AVIАКАССА.TJ</span><h2>Партнёры платформы</h2></div></div>
+        <div class="partner-row">
+          <div>Somon Air</div><div>Turkish Airlines</div><div>Emirates</div><div>Qatar Airways</div><div>Air Astana</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter__inner">
+        <div><span class="eyebrow light">Специальные предложения</span><h2>Лучшие цены в вашей почте</h2></div>
+        <form id="newsletterForm"><label class="sr-only" for="newsletterEmail">Email</label><input id="newsletterEmail" type="email" required placeholder="Ваш Email"><button type="submit">Подписаться</button></form>
+      </div>
+    </section>
+
+    <section class="traveler-services section" id="traveler-services">
+      <div class="container">
+        <div class="section-heading section-heading--center"><div><span class="eyebrow dark">Перед поездкой</span><h2>Всё для уверенного путешествия</h2></div></div>
+        <div class="traveler-service-grid">
+          <button data-travel-info="baggage"><span>🧳</span><div><b>Багаж и ручная кладь</b><small>Нормы и дополнительный багаж</small></div></button>
+          <button data-travel-info="entry"><span>📋</span><div><b>Правила въезда</b><small>Документы и актуальные требования</small></div></button>
+          <button data-travel-info="insurance"><span>🛡️</span><div><b>Страхование</b><small>Защита на время путешествия</small></div></button>
+          <button data-travel-info="transfer"><span>🚕</span><div><b>Трансфер из аэропорта</b><small>Встреча и поездка в город</small></div></button>
+          <button data-travel-info="hotels"><span>🏨</span><div><b>Подбор отеля</b><small>По городу, бюджету и датам</small></div></button>
+          <button data-travel-info="routes"><span>🗺️</span><div><b>Популярные маршруты</b><small>Готовые идеи для поездки</small></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section" id="faq">
+      <div class="container faq-layout">
+        <div><span class="eyebrow dark">Ответы и помощь</span><h2>Частые вопросы</h2><p>Краткие ответы на вопросы путешественников.</p></div>
+        <div class="faq-list">
+          <article><button class="faq-question" aria-expanded="false">Как оформить авиабилет?<span>+</span></button><div class="faq-answer">Выберите маршрут и даты, найдите подходящий рейс и заполните данные пассажиров.</div></article>
+          <article><button class="faq-question" aria-expanded="false">Как узнать статус заказа?<span>+</span></button><div class="faq-answer">Используйте номер заказа и Email или телефон в разделе «Мои бронирования».</div></article>
+          <article><button class="faq-question" aria-expanded="false">Что делать при отмене рейса?<span>+</span></button><div class="faq-answer">Свяжитесь с поддержкой и отправьте запрос в деталях вашего бронирования.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section">
+      <div class="container testimonials__inner">
+        <div class="testimonial-copy"><span class="eyebrow light">Отзывы путешественников</span><h2>Нам доверяют тысячи путешественников</h2><div class="trust"><b>4.9</b><span>★★★★★</span><small>Более 12 000 отзывов</small></div></div>
+        <article class="testimonial">
+          <div class="quote">“</div>
+          <p>Очень удобный сервис. Билеты до Стамбула подобрали быстро, а поддержка ответила за несколько минут. Всё прошло отлично!</p>
+          <div class="testimonial-author"><span>Ф</span><div><b>Фарид Каримов</b><small>Душанбе → Стамбул</small></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contacts">
+      <div class="container contact-layout">
+        <div><span class="eyebrow dark">Свяжитесь с нами</span><h2>Контакты поддержки</h2><p>Отправьте обращение — тестовый помощник сохранит номер запроса в системе браузера.</p></div>
+        <form id="contactForm" class="contact-form">
+          <label>Имя<input name="name" required autocomplete="name" placeholder="Ваше имя"></label>
+          <label>Телефон или Email<input name="contact" required placeholder="+992 ... или email"></label>
+          <label>Сообщение<textarea name="message" required minlength="10" placeholder="Опишите вопрос"></textarea></label>
+          <button type="submit" class="primary-btn">Отправить обращение</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-banner">
+      <div class="container app-banner__inner">
+        <div><span class="eyebrow dark">Всегда рядом</span><h2>Путешествуйте ещё удобнее</h2><p>Следите за бронированиями и получайте уведомления о рейсах в одном приложении.</p></div>
+        <div class="app-actions"><button class="app-store"><small>Загрузите в</small><b>App Store</b></button><button class="app-store"><small>Доступно в</small><b>Google Play</b></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="support">
+    <div class="container footer__grid">
+      <div class="footer-brand"><div class="brand brand--footer"><span class="brand__mark">A</span><span class="brand__text">AVIАКАССА<span>.TJ</span></span></div><p>Ваш надёжный партнёр в путешествиях. Билеты, отели и уникальные впечатления.</p><div class="footer-owner"><small>Владелец и основатель</small><strong>ХОДЖАЕВ ИСМОИЛ</strong></div><div class="socials"><button aria-label="Telegram">T</button><button aria-label="WhatsApp">W</button><button aria-label="Instagram">I</button></div></div>
+      <div class="footer-column"><h3>Компания</h3><button data-scroll="company">О нас</button><button id="ordersFooterBtn">Мои заказы</button><button data-scroll="promotions">Акции</button><button id="supportBtn">Поддержка</button><button id="partnersBtn">Партнёры</button></div>
+      <div class="footer-column"><h3>Помощь</h3><button id="faqBtn">FAQ</button><button id="refundBtn">Возврат и обмен</button><button id="paymentBtn">Способы оплаты</button><button id="contactBtn">Связаться с нами</button><button id="adminBtn">Администрирование</button></div>
+      <div class="footer-contact"><h3>Контакты</h3><a href="tel:+992000000000">+992 00 000 0000</a><a href="mailto:hello@aviakassa.tj">hello@aviakassa.tj</a><p>Ежедневно с 09:00 до 21:00</p></div>
+    </div>
+    <div class="container footer__bottom"><p>© 2026 AVIАКАССА.TJ. Все права защищены.</p><div><button id="privacyBtn">Политика конфиденциальности</button><button id="termsBtn">Условия использования</button></div></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="passenger-popover" id="passengerPopover" hidden>
+    <div class="counter-row"><span><b>Взрослый</b><small>от 12 лет</small></span><div><button data-counter="adult" data-change="-1">−</button><strong id="adultCount">1</strong><button data-counter="adult" data-change="1">+</button></div></div>
+    <div class="counter-row"><span><b>Ребёнок</b><small>2–11 лет</small></span><div><button data-counter="child" data-change="-1">−</button><strong id="childCount">0</strong><button data-counter="child" data-change="1">+</button></div></div>
+    <div class="counter-row"><span><b>Младенец</b><small>до 2 лет</small></span><div><button data-counter="infant" data-change="-1">−</button><strong id="infantCount">0</strong><button data-counter="infant" data-change="1">+</button></div></div>
+  </div>
+
+  <button class="chat-fab" id="chatFab" aria-label="Открыть чат"><span>◉</span><b>Онлайн-помощник</b></button>
+  <aside class="chat-panel" id="chatPanel" aria-label="Онлайн-помощник" hidden>
+    <div class="chat-panel__head"><div><b>AVIАКАССА.TJ</b><small>Онлайн-помощник</small></div><button id="chatClose" aria-label="Закрыть чат">×</button></div>
+    <div class="chat-panel__body" id="chatMessages"><div class="chat-message">Здравствуйте! Чем могу помочь?</div></div>
+    <div class="chat-panel__quick">
+      <button data-chat="search">Поиск билетов</button>
+      <button data-chat="order">Оформление заказа</button>
+      <button data-chat="cancel">Отмена бронирования</button>
+      <button data-chat="faq">Частые вопросы</button>
+    </div>
+  </aside>
+  <button class="back-top" id="backTop" aria-label="Вернуться наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="main.js"></script>
+</body>
+</html>
